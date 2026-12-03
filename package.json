@@ -6,7 +6,8 @@
     "build": "vite build",
     "start": "vite",
     "test:css": "node tests/tailwind-build.cjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@suid/icons-material": "*",
@@ -16,12 +17,15 @@
     "solid-toast": "^0.5.0"
   },
   "devDependencies": {
+    "@solidjs/testing-library": "^0.8.10",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/simple-peer": "^9.11.9",
+    "jsdom": "^31.0.1",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
-    "vite-plugin-solid": "*"
+    "vite-plugin-solid": "*",
+    "vitest": "^5.1.2"
   }
 }

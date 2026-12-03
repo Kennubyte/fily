@@ -8,7 +8,18 @@ import './peerManager'
 import { connectToPeer, createPeer, downloadableFileCallback, stopSharing } from "./peerManager";
 import toast from "solid-toast";
 
+const CLI_INSTALL_COMMAND = "curl -fsSL https://raw.githubusercontent.com/Kennubyte/fily-cli/main/install.sh | sh";
+
 export default function App() {
+  async function copyCliCommand() {
+    try {
+      await navigator.clipboard.writeText(CLI_INSTALL_COMMAND);
+      toast.success("Install command copied");
+    } catch {
+      toast.error("Could not copy the command. Please copy it manually.");
+    }
+  }
+
   const [shareCode, setShareCode] = createSignal<string>("");
   const [sendableFile, setSendableFile] = createSignal<{ data: ArrayBuffer; fileName: string; fileSize: number }>();
   const [receivingFile, setReceivingFile] = createSignal<boolean>(false);
@@ -198,7 +209,10 @@ export default function App() {
             <div class="mb-5 border-t border-stone-200 pt-4">
               <h3 class="font-medium mb-2">Prefer the command line?</h3>
               <p class="text-sm text-stone-600 mb-2">Install Fily CLI on Linux x86_64:</p>
-              <pre class="bg-stone-100 rounded p-3 text-xs overflow-x-auto"><code>curl -fsSL https://raw.githubusercontent.com/Kennubyte/fily-cli/main/install.sh | sh</code></pre>
+              <div class="flex items-start gap-2">
+                <pre class="bg-stone-100 rounded p-3 text-xs overflow-x-auto min-w-0 flex-1"><code>{CLI_INSTALL_COMMAND}</code></pre>
+                <Button type="button" variant="outlined" onClick={copyCliCommand}>Copy</Button>
+              </div>
               <p class="text-sm text-stone-600 mt-2">
                 Windows downloads and more details are on the <a class="underline hover:text-stone-900" href="https://github.com/Kennubyte/fily-cli">Fily CLI GitHub page</a>.
               </p>
