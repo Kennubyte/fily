@@ -20,7 +20,7 @@
     "@solidjs/testing-library": "^0.8.10",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/simple-peer": "^9.11.9",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
